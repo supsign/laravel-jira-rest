@@ -2,7 +2,7 @@
 
 namespace Supsign\LaravelJiraRest;
 
-use BaseApi;
+use Supsign\Laravel\BaseApi;
 
 class JiraRestApi extends BaseApi
 {
