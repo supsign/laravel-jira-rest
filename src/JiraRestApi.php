@@ -17,6 +17,15 @@ class JiraRestApi extends BaseApi
 		return $this->useBasicAuth();
 	}
 
+	/**
+	 * Legt einen Vorgang an (POST issue). Antwort mit id, key und self.
+	 * Die Beschreibung erwartet die REST-API v3 als Atlassian Document Format.
+	 */
+	public function createIssue(array $fields): object
+	{
+		return $this->makeCall('issue', ['fields' => $fields], 'post');
+	}
+
 	public function getIssues($depaginate = true): array
 	{
 		$endpoint = 'search/jql';
